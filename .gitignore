@@ -1,0 +1,6 @@
+*.db
+*.zip
+*.csv
+!data/*.csv.gz
+__pycache__/
+.env

@@ -1,0 +1,671 @@
+{
+  "schema_version": "2",
+  "generated_at": "2026-12-20T15:21:16+05:45",
+  "package": "NEPSE canonical portable dataset (index + equities, raw + canonical adjusted OHLC/volume, intraday 30m/1H/2H raw + adjusted)",
+  "basis": "canonical_adjusted_bonus_rights_cash_excluded",
+  "anchor_date": "2026-12-18",
+  "factor_version": "canonical-v1-anchor-2026-12-18",
+  "latest_session_date": "2026-12-18",
+  "adjustment_policy": {
+    "basis_label": "canonical_adjusted_bonus_rights_cash_excluded",
+    "definition": "adj_price(symbol,date) = raw_price * F(symbol,date); F = 1 / product(step ratios with ex_date > date); F = 1 at anchor, so anchor-date adjusted price = raw price. adj_volume = raw_volume / F (factor-adjusted volume; raw_volume preserved, turnover unchanged).",
+    "cash_dividends": "NOT adjusted (matches source policy). Canonical returns/RSI are price-return, not total-return. Historical cash-dividend ex-dates are not derivable from available fields and are not flagged per-event (quality_flags policy row); CFCL/SBI blank-window ratios are flagged possible_cash_component.",
+    "factor_construction": "1,146 adjustments-text transitions at the 2026-12-18 anchor (990 bonus, ratio=1+bonus%; 156 rights, ratio=prior_close/TERP) plus blank-window prev_close discontinuities (20 events resolving API, BGWT, CBBL, CFCL, GILB, GVL, HLBSL, KBSH, LSL, MAKAR, MDB, MLBL, MSLB, NICA, SARBTM, SBI, SHL, SHPC, SIKLES, UMRH). See factor_steps/factor_segments.",
+    "damped_era_rebuild": "The source adjusted series is damped while a rights issue is pending (TERP recomputed from each day's own price; adjusted returns ~0.5-0.85x raw, factor drifts daily). 31 symbols damped in 2022+ (85 in some year 2012-2026) were rebuilt as true step factors: canonical adjusted returns equal raw returns on all non-ex-date rows (gate-verified), so 1W EMA200 / 1M are usable on the canonical basis subject only to history-length suppressions in symbol_quality.",
+    "suppressed_segment": "MLBBL canonical adj/factor are NULL before 2016-07-26 (329 rows): source event 'right 2:1 @ 16974000.0' is invalid and was suppressed, not invented. Start MLBBL indicator history at indicator_valid_from.",
+    "conversion": "Adjusted level at date d -> raw level at date d: raw = adj / F(symbol,d) (factor_segments or canonical_daily.factor). Cache keys must include factor_version; every new corporate action rescales history when the anchor moves.",
+    "superseded_policy": "Do NOT use COALESCE(adj_close, close) on the raw source store; that mixed raw prices with adjusted EMAs. Use canonical adj_* only for indicators."
+  },
+  "scope": "NEPSE index + ordinary equities only (promoter shares, debentures, mutual funds, preference shares, government bonds excluded and gate-checked absent)",
+  "symbols": {
+    "total": 287,
+    "active_at_anchor": 280,
+    "weekly_ema200_suppressed_insufficient_history": 103,
+    "monthly_ema100_suppressed_insufficient_history": 181,
+    "source_damped_2022plus_rebuilt": 31,
+    "sector_distribution": {
+      "Commercial Bank": 19,
+      "Development Bank": 17,
+      "Finance": 15,
+      "Hotel and Tourism": 8,
+      "Hydropower": 112,
+      "Investment": 7,
+      "Life Insurance": 15,
+      "Manufacturing and Processing": 19,
+      "Microfinance": 50,
+      "Non Life Insurance": 13,
+      "Others": 10,
+      "Trading": 2
+    }
+  },
+  "tables": {
+    "symbols": {
+      "rows": 287,
+      "symbols": 287,
+      "first_date": "2014-08-03",
+      "last_date": "2026-12-18",
+      "distinct_dates": 8
+    },
+    "canonical_daily": {
+      "rows": 446705,
+      "symbols": 287,
+      "first_date": "1995-07-20",
+      "last_date": "2026-12-18",
+      "distinct_dates": 5269
+    },
+    "canonical_weekly": {
+      "rows": 103370,
+      "symbols": 287,
+      "first_date": "1995-07-20",
+      "last_date": "2026-12-18",
+      "distinct_dates": 3128
+    },
+    "canonical_monthly": {
+      "rows": 25243,
+      "symbols": 287,
+      "first_date": "1995-07-30",
+      "last_date": "2026-12-18",
+      "distinct_dates": 1374
+    },
+    "index_daily": {
+      "rows": 6755,
+      "first_date": "1997-07-20",
+      "last_date": "2026-12-18",
+      "distinct_dates": 6755
+    },
+    "factor_steps": {
+      "rows": 1166,
+      "symbols": 187,
+      "first_date": "2011-10-02",
+      "last_date": "2026-12-18",
+      "distinct_dates": 778
+    },
+    "factor_segments": {
+      "rows": 1438,
+      "symbols": 287,
+      "first_date": "1995-07-20",
+      "last_date": "2026-12-18",
+      "distinct_dates": 961
+    },
+    "symbol_quality": {
+      "rows": 287,
+      "symbols": 287,
+      "first_date": "2014-08-03",
+      "last_date": "2026-12-18",
+      "distinct_dates": 8
+    },
+    "quality_flags": {
+      "rows": 116,
+      "symbols": 86,
+      "first_date": "2012-02-29",
+      "last_date": "2026-12-17",
+      "distinct_dates": 67
+    },
+    "session_quality": {
+      "rows": 6,
+      "first_date": "2026-01-25",
+      "last_date": "2026-12-17",
+      "distinct_dates": 6
+    },
+    "daily_source_fields": {
+      "rows": 446705,
+      "symbols": 287,
+      "first_date": "1995-07-20",
+      "last_date": "2026-12-18",
+      "distinct_dates": 5269
+    },
+    "index_source_fields": {
+      "rows": 6755,
+      "first_date": "1997-07-20",
+      "last_date": "2026-12-18",
+      "distinct_dates": 6755
+    },
+    "bars_30m_fs_adj": {
+      "rows": 484798,
+      "symbols": 282,
+      "first_date": "2025-11-27",
+      "last_date": "2026-12-18",
+      "distinct_dates": 243
+    },
+    "bars_30m_hf_adj": {
+      "rows": 34229,
+      "symbols": 281,
+      "first_date": "2026-08-19",
+      "last_date": "2026-12-18",
+      "distinct_dates": 17
+    },
+    "bars_1h_fs_adj": {
+      "rows": 254394,
+      "symbols": 282,
+      "first_date": "2025-11-27",
+      "last_date": "2026-12-18",
+      "distinct_dates": 243
+    },
+    "bars_1h_hf_adj": {
+      "rows": 18256,
+      "symbols": 281,
+      "first_date": "2026-08-19",
+      "last_date": "2026-12-18",
+      "distinct_dates": 17
+    },
+    "bars_2h_fs_adj": {
+      "rows": 129768,
+      "symbols": 282,
+      "first_date": "2025-11-27",
+      "last_date": "2026-12-18",
+      "distinct_dates": 243
+    },
+    "bars_2h_hf_adj": {
+      "rows": 9377,
+      "symbols": 281,
+      "first_date": "2026-08-19",
+      "last_date": "2026-12-18",
+      "distinct_dates": 17
+    },
+    "intraday_fs_adj": {
+      "rows": 868960,
+      "note": "intraday_fs_adj.csv / v_intraday_fs_adjusted (timeframe column distinguishes 30m/1h/2h)"
+    },
+    "intraday_hf_adj": {
+      "rows": 61862,
+      "note": "intraday_hf_adj.csv / v_intraday_hf_adjusted"
+    }
+  },
+  "csv_rows": {
+    "symbols.csv": 287,
+    "canonical_daily.csv": 446705,
+    "canonical_weekly.csv": 103370,
+    "canonical_monthly.csv": 25243,
+    "index_daily.csv": 6755,
+    "intraday_fs_adj.csv": 868960,
+    "intraday_hf_adj.csv": 61862,
+    "factor_steps.csv": 1166,
+    "factor_segments.csv": 1438,
+    "symbol_quality.csv": 287,
+    "quality_flags.csv": 116,
+    "session_quality.csv": 6
+  },
+  "anchors": {
+    "index_close": {
+      "2026-12-17": 2571.24,
+      "2026-12-18": 2571.38
+    },
+    "equity_raw_close_volume": {
+      "GHL 2026-12-17": {
+        "raw_close": 307.2,
+        "raw_volume": 134458,
+        "adj_close": 307.2,
+        "factor": 1.0
+      },
+      "GVL 2026-12-17": {
+        "raw_close": 432.0,
+        "raw_volume": 55505,
+        "adj_close": 432.0,
+        "factor": 1.0
+      },
+      "NABIL 2026-12-17": {
+        "raw_close": 551.0,
+        "raw_volume": 16128,
+        "adj_close": 551.0,
+        "factor": 1.0
+      },
+      "NFS 2026-12-17": {
+        "raw_close": 487.9,
+        "raw_volume": 5845,
+        "adj_close": 487.9,
+        "factor": 1.0
+      },
+      "RBCL 2026-12-17": {
+        "raw_close": 14439.0,
+        "raw_volume": 27,
+        "adj_close": 14439.0,
+        "factor": 1.0
+      },
+      "GHL 2026-12-18": {
+        "raw_close": 309.9,
+        "raw_volume": 162206,
+        "adj_close": 309.9,
+        "factor": 1.0
+      },
+      "GVL 2026-12-18": {
+        "raw_close": 435.0,
+        "raw_volume": 29087,
+        "adj_close": 435.0,
+        "factor": 1.0
+      },
+      "NABIL 2026-12-18": {
+        "raw_close": 552.0,
+        "raw_volume": 61953,
+        "adj_close": 552.0,
+        "factor": 1.0
+      },
+      "NFS 2026-12-18": {
+        "raw_close": 478.8,
+        "raw_volume": 6825,
+        "adj_close": 478.8,
+        "factor": 1.0
+      },
+      "RBCL 2026-12-18": {
+        "raw_close": 14560.0,
+        "raw_volume": 495,
+        "adj_close": 14560.0,
+        "factor": 1.0
+      }
+    },
+    "gvl_daily_ema_at_anchor": {
+      "bars": 1078,
+      "price": 435.0,
+      "ema20": 449.21,
+      "ema50": 444.88,
+      "ema100": 433.75,
+      "ema200": 425.19,
+      "note": "SMA-seeded EMA on canonical adj_close; at the 2026-12-18 anchor EMA100=433.75, price=435"
+    }
+  },
+  "quality": {
+    "quality_flags_summary": [
+      {
+        "flag": "ex_date_adj_return_beyond_circuit",
+        "severity": "warning",
+        "count": 34
+      },
+      {
+        "flag": "source_adj_damped_rebuilt",
+        "severity": "info",
+        "count": 31
+      },
+      {
+        "flag": "new_listing_circuit_run_caution",
+        "severity": "warning",
+        "count": 22
+      },
+      {
+        "flag": "stale_or_inactive_suppressed",
+        "severity": "suppressed",
+        "count": 7
+      },
+      {
+        "flag": "insufficient_history_2h",
+        "severity": "suppressed",
+        "count": 6
+      },
+      {
+        "flag": "incomplete_fs_session",
+        "severity": "warning",
+        "count": 5
+      },
+      {
+        "flag": "insufficient_history_1h",
+        "severity": "suppressed",
+        "count": 3
+      },
+      {
+        "flag": "possible_cash_component",
+        "severity": "warning",
+        "count": 2
+      },
+      {
+        "flag": "cash_dividend_ex_dates_not_derivable",
+        "severity": "info",
+        "count": 1
+      },
+      {
+        "flag": "hf_sparse_crosscheck_only",
+        "severity": "info",
+        "count": 1
+      },
+      {
+        "flag": "insufficient_history_30m",
+        "severity": "suppressed",
+        "count": 1
+      },
+      {
+        "flag": "missing_fs_session",
+        "severity": "warning",
+        "count": 1
+      },
+      {
+        "flag": "snapshot_marks_gated",
+        "severity": "info",
+        "count": 1
+      },
+      {
+        "flag": "suppressed_invalid_rights_subscription_price",
+        "severity": "suppressed",
+        "count": 1
+      }
+    ],
+    "suppressed_symbols": [
+      {
+        "symbol": "CMB",
+        "suppression_reason": "stale/inactive: last bar 2019-05-21",
+        "canonical_valid_from": "2011-03-20",
+        "last_date": "2019-05-21"
+      },
+      {
+        "symbol": "KRBL",
+        "suppression_reason": "stale/inactive: last bar 2024-12-24",
+        "canonical_valid_from": "2011-03-20",
+        "last_date": "2024-12-24"
+      },
+      {
+        "symbol": "MLBBL",
+        "suppression_reason": "canonical adj suppressed before 2016-07-26 (invalid rights subscription price in source)",
+        "canonical_valid_from": "2016-07-26",
+        "last_date": "2026-12-18"
+      },
+      {
+        "symbol": "NFD",
+        "suppression_reason": "stale/inactive: last bar 2014-08-03",
+        "canonical_valid_from": "2014-02-06",
+        "last_date": "2014-08-03"
+      },
+      {
+        "symbol": "NLO",
+        "suppression_reason": "stale/inactive: last bar 2026-09-30",
+        "canonical_valid_from": "2011-10-30",
+        "last_date": "2026-09-30"
+      },
+      {
+        "symbol": "RJBCL",
+        "suppression_reason": "stale/inactive: last bar 2015-06-21",
+        "canonical_valid_from": "2011-04-04",
+        "last_date": "2015-06-21"
+      },
+      {
+        "symbol": "SRS",
+        "suppression_reason": "stale/inactive: last bar 2020-07-27",
+        "canonical_valid_from": "2016-09-25",
+        "last_date": "2020-07-27"
+      },
+      {
+        "symbol": "WNLB",
+        "suppression_reason": "stale/inactive: last bar 2026-09-03",
+        "canonical_valid_from": "2022-01-19",
+        "last_date": "2026-09-03"
+      }
+    ],
+    "session_quality": [
+      {
+        "session_date": "2026-01-25",
+        "source": "bars_fs",
+        "flag": "incomplete_session",
+        "volume_reconciliation_pct": 92.79426937933917,
+        "detail": "floorsheet trades missing; closes/volumes understated; do not use for confirmed signals without this flag (AUDIT_2026-12-20 \u00a74)"
+      },
+      {
+        "session_date": "2026-01-26",
+        "source": "bars_fs",
+        "flag": "incomplete_session",
+        "volume_reconciliation_pct": 87.71297940675389,
+        "detail": "floorsheet trades missing; closes/volumes understated; do not use for confirmed signals without this flag (AUDIT_2026-12-20 \u00a74)"
+      },
+      {
+        "session_date": "2026-07-24",
+        "source": "bars_fs",
+        "flag": "missing_session",
+        "volume_reconciliation_pct": 0.0,
+        "detail": "index/daily session present, no floorsheet bars in source"
+      },
+      {
+        "session_date": "2026-07-27",
+        "source": "bars_fs",
+        "flag": "incomplete_session",
+        "volume_reconciliation_pct": 93.63801173781873,
+        "detail": "floorsheet trades missing; closes/volumes understated; do not use for confirmed signals without this flag (AUDIT_2026-12-20 \u00a74)"
+      },
+      {
+        "session_date": "2026-12-16",
+        "source": "bars_fs",
+        "flag": "incomplete_session",
+        "volume_reconciliation_pct": 92.85303989724352,
+        "detail": "floorsheet trades missing; closes/volumes understated; do not use for confirmed signals without this flag (AUDIT_2026-12-20 \u00a74)"
+      },
+      {
+        "session_date": "2026-12-17",
+        "source": "bars_fs",
+        "flag": "incomplete_session",
+        "volume_reconciliation_pct": 78.92731001019988,
+        "detail": "floorsheet trades missing; closes/volumes understated; do not use for confirmed signals without this flag (AUDIT_2026-12-20 \u00a74)"
+      }
+    ],
+    "incomplete_fs_sessions": [
+      "2026-01-25",
+      "2026-01-26",
+      "2026-07-27",
+      "2026-12-16",
+      "2026-12-17"
+    ],
+    "missing_fs_sessions": [
+      "2026-07-24"
+    ],
+    "canonical_daily_null_adj_rows": 329,
+    "blank_adj_extended_rows": 6980,
+    "raw_store_counts": {
+      "blank_source_adj_close": 6980,
+      "close_above_high": 121,
+      "open_below_low": 16984,
+      "open_above_high": 19178,
+      "high_below_low": 103,
+      "close_below_low": 83,
+      "nonpositive_close": 6,
+      "index_close_below_low": 10,
+      "index_close_above_high": 13,
+      "open_outside_range_by_era": {
+        "1995-1999": {
+          "rows": 211,
+          "open_outside": 148,
+          "open_equals_prev_close": 148
+        },
+        "2000-2004": {
+          "rows": 265,
+          "open_outside": 132,
+          "open_equals_prev_close": 132
+        },
+        "2005-2009": {
+          "rows": 2043,
+          "open_outside": 1230,
+          "open_equals_prev_close": 1216
+        },
+        "2010-2014": {
+          "rows": 33853,
+          "open_outside": 15817,
+          "open_equals_prev_close": 15566
+        },
+        "2015-2019": {
+          "rows": 95441,
+          "open_outside": 18649,
+          "open_equals_prev_close": 18309
+        },
+        "2020-2024": {
+          "rows": 199206,
+          "open_outside": 64,
+          "open_equals_prev_close": 12
+        },
+        "2025-2029": {
+          "rows": 115686,
+          "open_outside": 122,
+          "open_equals_prev_close": 122
+        }
+      }
+    },
+    "open_field_finding": "Pre-2020 source rows systematically store the previous close in the open field (ShareSansar history convention): open sits outside [low, high] on a large share of pre-2020 rows and equals the previous close in nearly all such cases; from 2020 open is a genuine open. Raw values are preserved unaltered in raw_open; treat pre-2020 raw_open/adj_open as prev-close, not a true open.",
+    "intraday_close_note": "Intraday close is last-trade; the official daily close differs on ~21% of symbols (2026-12-18 fs exact 217/275, hf 272/275). Expected; adjustment does not change match counts (gate-verified). HF bars are normalised: pre-open folded into the 11:00 bar, 15:00 post-close folded into the last bar (quality_flags per bar). Never concatenate hf+fs without deduplicating (session, bar, symbol)."
+  },
+  "sources": {
+    "daily_and_index": {
+      "source": "zeutonx/NEPSE-Data (GitHub; upstream ShareSansar)",
+      "repo": "https://github.com/zeutonx/NEPSE-Data.git",
+      "fetch_method": "none (--no-fetch)",
+      "source_commit_or_date": "8a327b45ed02d09d221bf5af227a02b931ceb765",
+      "file_selection": "Equities ONLY from data/prices/by_company/<EquitySector>/<SYMBOL>.csv; index ONLY from data/market/indices/NEPSE_Index.csv. Aggregate daily files and all sub-index files ignored (merging them blended sub-indexes/promoter symbols into the first build).",
+      "excluded_classes": "corporate debentures, government bonds, mutual funds, preference shares, promoter shares (371 symbols at first verified build)",
+      "gap_fill": {
+        "rows_by_date": {
+          "2026-12-01": 278,
+          "2026-12-14": 280
+        },
+        "note": "2026-12-01 (278 rows) and 2026-12-14 (280 rows) equity sessions were missing from the source and filled 2026-12-20 from the verified OmitNomis/ShareSansarScraper archive (upstream ShareSansar), anchor-checked on neighbouring sessions; source column labels each filled row. Preserved across rebuilds even if the upstream source still lacks them."
+      },
+      "licence": "Personal, non-commercial use only. Source repo has no licence; underlying data is ShareSansar's. Do not redistribute."
+    },
+    "intraday_fs": {
+      "source": "sandil716/Nepse_Floorsheet (Hugging Face, public)",
+      "coverage": "2025-11-27..2026-12-18",
+      "sessions_imported": "243",
+      "trade_time_coverage": "NULL before 2025-11-27 (verified samples 2023-01, 2025-01/07/08/09/10 = 0%); 100% from 2025-11-27 onward in sampled months",
+      "quality": "True OHLCV aggregated from floorsheet trades with genuine trade_time, 11:00-aligned, pre-open folded into the 11:00 bar; raw + canonical-adjusted.",
+      "licence": "card licence 'other', no licence text; personal non-commercial research only, do not redistribute Personal research only; do not redistribute."
+    },
+    "intraday_hf": {
+      "source": "Hugging Face dataset AnkitSanjyal/nepse-market-data, bars_1m/ (symbol x minute, derived from NEPSE floorsheet)",
+      "dataset_sha": "e09c2053ef4c34eb33731a4b1d383868094f5309",
+      "sessions": "2026-08-19,2026-08-20,2026-08-21,2026-08-24,2026-08-25,2026-11-19,2026-11-20,2026-11-24,2026-11-30,2026-12-03,2026-12-07,2026-12-09,2026-12-10,2026-12-11,2026-12-15,2026-12-17,2026-12-18",
+      "gap": "No sessions 2026-08-26 to 2026-11-18, and only selected sessions thereafter (see sessions list); floorsheet cannot be backfilled.",
+      "quality": "1m true OHLCV derived to 30m/1H/2H and normalised in canonical tables (pre-open/post-close folding flagged per bar); 17 sparse sessions - cross-check/fill only, prefer fs for depth.",
+      "licence": "Dataset card: provided for research and educational use; commercial redistribution may require a licence from NEPSE. Personal non-commercial research use only; do not redistribute."
+    },
+    "snapshot_marks": {
+      "status": "GATED - not included in this package",
+      "stored_30m_marks": 0,
+      "stored_snapshots": 0,
+      "rule": "Snapshot close marks (ShareSansar live board, own accumulation from Mon 2026-12-21) must be verified against that session's daily close/volume and explicitly admitted before any indicator/export use; when admitted, apply factor(session_date) and keep the snapshot-derived quality label distinct from true OHLC. Never mix silently with fs/hf bars."
+    },
+    "chartnepali": "Terms-blocked (systematic dataset building prohibited without written permission, requested 2026-12-18, no reply recorded); no ChartNepali intraday data is included."
+  },
+  "verification_gates": {
+    "canonical_gates": [
+      "PASS  factor_step_function: 1148 factor changes, all on ex-dates; non-event drift rows=0; bad=[]",
+      "PASS  ex_date_returns_within_circuit: 1151 combined ex-dates; 34 beyond 10.5% (all flagged, mostly pre-2020); >=2020 exceptions=[('NLO', '2026-09-24', 12.47)] (NLO stale-prior gap, flagged); blank-window violations=[]; unflagged=[]",
+      "PASS  intraday_daily_reconciliation_unchanged: fs 2026-12-18: 217/275 raw = 217 adj exact; hf 2026-12-18: 272/275 raw = 272 adj; fs all sessions last-bar: 53047/64524 raw = 53047 adj",
+      "PASS  zero_mixed_basis: all canonical tables basis=canonical_adjusted_bonus_rights_cash_excluded anchor=2026-12-18 version=canonical-v1-anchor-2026-12-18; violations=[]",
+      "PASS  blank_adj_age_zero: max date 2026-12-18; adj NULLs in blank window=0; unsafe symbols resolved 20 (original 20 required); F=1 at anchor for 280/280 active symbols",
+      "PASS  anchors_exact: index 2026-12-17=2571.24 2026-12-18=2571.38; GVL/GHL/NFS/RBCL/NABIL closes+volumes 12-17/12-18 exact; bad=[]",
+      "PASS  duplicates_zero_counts_raw_preserved: duplicate groups={}; canonical_daily=446705; fs counts {'30m': 484798, '1h': 254394, '2h': 129768} = source; raw close/volume mismatches vs nepse.db=0",
+      "PASS  ema_rsi_sample_recomputation: GVL EMA [449.21, 444.88, 433.75, 425.19] RSI 38.8 price 435.0 (1078 bars); NABIL EMA [551.7, 546.25, 536.3, 522.42] RSI 52.6 price 552.0 (3586 bars); RBCL EMA [14318.95, 14172.0, 14219.11, 14443.63] RSI 55.5 price 14560.0 (2346 bars)",
+      "PASS  damped_rebuild_returns_undamped: 444930 non-ex-date returns: max |adj_ret-raw_ret|=8.88e-16; 31 symbols damped in source 2022+ now on step factors",
+      "PASS  quality_flags_present: incomplete fs=['2026-01-25', '2026-01-26', '2026-07-27', '2026-12-16', '2026-12-17']; missing fs=['2026-07-24']; suppressed=['CMB', 'KRBL', 'MLBBL', 'NFD', 'NLO', 'RJBCL', 'SRS', 'WNLB']; cash-dividend-not-derivable policy flag=1",
+      "PASS  adj_volume_and_segments_consistent: adj_volume*factor!=raw_volume rows=0; segment mismatches=0"
+    ],
+    "package_gates": [
+      {
+        "gate": "export_db_integrity",
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "gate": "db_counts_match_manifest",
+        "passed": true,
+        "detail": "mismatches=[]"
+      },
+      {
+        "gate": "duplicates_zero",
+        "passed": true,
+        "detail": "duplicate groups={}"
+      },
+      {
+        "gate": "index_anchors",
+        "passed": true,
+        "detail": "index closes={'2026-12-17': 2571.24, '2026-12-18': 2571.38}"
+      },
+      {
+        "gate": "gvl_anchor_2026-12-18",
+        "passed": true,
+        "detail": "GVL 2026-12-18 raw/adj/factor=(435.0, 435.0, 1.0)"
+      },
+      {
+        "gate": "gvl_ema100_anchor",
+        "passed": true,
+        "detail": "GVL EMA100=433.75 price=435.0"
+      },
+      {
+        "gate": "zero_mixed_basis",
+        "passed": true,
+        "detail": "violations=0"
+      },
+      {
+        "gate": "snapshot_marks_absent",
+        "passed": true,
+        "detail": "gated snapshot tables present=[]"
+      },
+      {
+        "gate": "csv_row_counts",
+        "passed": true,
+        "detail": "mismatches=[]"
+      },
+      {
+        "gate": "file_hashes",
+        "passed": true,
+        "detail": "mismatches=[]"
+      },
+      {
+        "gate": "zip_integrity_and_members",
+        "passed": true,
+        "detail": "bad_crc=None members=['README.md', 'canonical_daily.csv', 'canonical_monthly.csv', 'canonical_weekly.csv', 'factor_segments.csv', 'factor_steps.csv', 'index_daily.csv', 'intraday_fs_adj.csv', 'intraday_hf_adj.csv', 'manifest.json', 'nepse_canonical.db', 'quality_flags.csv', 'session_quality.csv', 'symbol_quality.csv', 'symbols.csv']"
+      }
+    ]
+  },
+  "files": {
+    "nepse_canonical.db": {
+      "bytes": 450830336,
+      "sha256": "d3ee961212803eefc69c3255e65d87198e87d5bcf553f7764e6f4d963c407b79"
+    },
+    "symbols.csv": {
+      "bytes": 32996,
+      "sha256": "525b968ef28d6b4fc4e96dc11963a8c0a784d68376ae59b242b6408c211a9495"
+    },
+    "canonical_daily.csv": {
+      "bytes": 162449519,
+      "sha256": "a7038abfd6c7ac6f3edece3ca4b5cb4ee18eaf3c29b81c07ccd5ccb87c208a29"
+    },
+    "canonical_weekly.csv": {
+      "bytes": 23392529,
+      "sha256": "645831620f72b6e053f510cb9e8073ad4030c27aff4dad5e04a47f1fd9d6344e"
+    },
+    "canonical_monthly.csv": {
+      "bytes": 5452178,
+      "sha256": "247bffda4f7f5c32bc2c990658b68862da2d20487f2ddff8ab963813cf945935"
+    },
+    "index_daily.csv": {
+      "bytes": 896391,
+      "sha256": "6c9937706cc0e44ef40631edf9f5b164cd4a2f7070c5e0c382a34c4f012d77bc"
+    },
+    "intraday_fs_adj.csv": {
+      "bytes": 201745748,
+      "sha256": "4b4ead9dee11420c091c7d4f4a12096107e2ea7052c8a92e083a6e65d881b67a"
+    },
+    "intraday_hf_adj.csv": {
+      "bytes": 16140825,
+      "sha256": "2af781901375390ff420eb5ff653171235a5345eff0be2a0dfd4c90d29775837"
+    },
+    "factor_steps.csv": {
+      "bytes": 239513,
+      "sha256": "947ba2127ab0ca27d6dbd452ca51d1f6c666009b8e26d34d8da578efb1f2cc3a"
+    },
+    "factor_segments.csv": {
+      "bytes": 187279,
+      "sha256": "1b271ddaa2569ac15071797388daedac63da0f521c10683695f5d458ff69ef36"
+    },
+    "symbol_quality.csv": {
+      "bytes": 28904,
+      "sha256": "1831bbdf7e0b1090917bd2fd0d0d909d3a76f967a3cfe87dbdb0505a145f6238"
+    },
+    "quality_flags.csv": {
+      "bytes": 26019,
+      "sha256": "92bde218bc218a66fd5614ae623fb3ac857e959770114d548164bfe442dd89b9"
+    },
+    "session_quality.csv": {
+      "bytes": 1089,
+      "sha256": "fa2ece6e5e3944086fe4c35b07a29ed2bcea78b90b839113c590d0df3cfa0296"
+    },
+    "README.md": {
+      "bytes": 6050,
+      "sha256": "e30cf4a6d3b31bb2411c3f45fa0e1e190accd30934b2cbdaee9da542f78371ca"
+    }
+  },
+  "zip": {
+    "members": "nepse_canonical.db, CSVs, manifest.json, README.md (flat, no folder)",
+    "note": "Zip sha256 is recorded in drive_state.json / build summary, not here (a manifest cannot hash the zip that contains it). manifest.json itself is likewise excluded from files hashes."
+  },
+  "licence_note": "Personal, non-commercial research use only. Do not redistribute publicly or commercially."
+}
