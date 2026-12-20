@@ -1,10 +1,95 @@
 # NEPSE Data — canonical portable dataset
 
-Personal, non-commercial research use only. **Do not redistribute.**
-Anchor session **2026-12-18**, basis
-`canonical_adjusted_bonus_rights_cash_excluded`,
-factor_version `canonical-v1-anchor-2026-12-18`.
+> **Private repository. Personal, non-commercial research use only.
+> Do not redistribute** (see Sources & licence). Information only —
+> not investment advice.
 
+Canonical NEPSE market dataset: index + ordinary equities, raw and
+bonus/right-adjusted OHLCV on **one consistent basis** across
+30m/1H/2H/1D/1W/1M, with adjustment factors, quality flags and
+pipeline scripts. Anchor session **2026-12-18**; basis
+`canonical_adjusted_bonus_rights_cash_excluded`; factor_version
+`canonical-v1-anchor-2026-12-18`. Companion app: see
+[`golden-gate/`](golden-gate/README.md) — Golden Gate Strategy
+multi-timeframe EMA/RSI screener built on this dataset.
+
+## Coverage (verified against manifest.json / canonical DB, 2026-12-20)
+
+| File / timeframe | From | To | Bars/rows | Symbols | Sessions |
+|---|---|---|---:|---:|---:|
+| `canonical_daily.csv` (1D) | 1995-07-20 | 2026-12-18 | 446,705 | 287 | 5,269 distinct dates |
+| `canonical_weekly.csv` (1W) | 1995-07-20 | 2026-12-18 | 103,370 | 287 | 3,128 weeks |
+| `canonical_monthly.csv` (1M) | 1995-07-30 | 2026-12-18 | 25,243 | 287 | 1,374 months (Dec 2026 provisional, `is_complete=0`) |
+| `index_daily.csv` (NEPSE index, 1D) | 1997-07-20 | 2026-12-18 | 6,755 | — | 6,755 |
+| `intraday_fs_adj.csv` 30m | 2025-11-27 | 2026-12-18 | 484,798 | 282 | 243 |
+| `intraday_fs_adj.csv` 1H | 2025-11-27 | 2026-12-18 | 254,394 | 282 | 243 |
+| `intraday_fs_adj.csv` 2H | 2025-11-27 | 2026-12-18 | 129,768 | 282 | 243 |
+| `intraday_hf_adj.csv` 30m/1H/2H (cross-check) | 2026-08-19 | 2026-12-18 | 34,229 / 18,256 / 9,377 | 281 | 17 sparse |
+| `symbols.csv` / `symbol_quality.csv` | — | 2026-12-18 | 287 | 287 (280 active, 7 inactive) | — |
+| `factor_steps.csv` (bonus/rights events) | 2011-10-02 | 2026-12-18 | 1,166 | 187 | 778 ex-dates |
+| `factor_segments.csv` | 1995-07-20 | 2026-12-18 | 1,438 | 287 | — |
+| `quality_flags.csv` / `session_quality.csv` | 2012-02-29 / 2026-01-25 | 2026-12-17 | 116 / 6 | 86 / — | — |
+
+Universe: 287 ordinary equities (Commercial Bank 19, Development
+Bank 17, Finance 15, Hotel & Tourism 8, Hydropower 112, Investment
+7, Life Insurance 15, Manufacturing 19, Microfinance 50, Non-Life
+13, Others 10, Trading 2). Promoter shares, debentures, mutual
+funds, preference shares and government bonds are excluded and
+gate-checked absent. Inactive at anchor: CMB (last 2019-05-21),
+KRBL (2024-12-24), NFD (2014-08-03), RJBCL (2015-06-21), SRS
+(2020-07-27), WNLB (2026-09-03), NLO (2026-09-30) — labelled
+suppressed, not for confirmed screening. Intraday covers 282/287;
+the 5 without bars are inactive. Session times are Asia/Kathmandu;
+intraday bars are 11:00-aligned (pre-open folded into the 11:00 bar).
+
+## Uses
+
+- EMA 20/50/100/200 + RSI14 screening and golden-gate setups on
+  30m–1M (see `golden-gate/`), proximity/confluence ranking
+- Backtesting on a consistent adjusted basis (price-return; cash
+  dividends unadjusted — do not present as total return)
+- Import into other apps (SQLite/CSV; ISO dates, prices in NPR)
+- Research on corporate-action effects using `factor_steps`
+
+Not suitable for: redistribution/commercial products (licence),
+total-return accounting without adding cash dividends, pre-2020
+open-based patterns (see caveats), or live trading signals without
+a verified forward feed.
+
+## Sources & licence
+
+- Daily/index: zeutonx/NEPSE-Data (upstream ShareSansar), equities
+  and NEPSE index files only; 2026-12-01/14 gap-filled from a
+  verified ShareSansar archive. No licence — personal use only.
+- Intraday fs: sandil716/Nepse_Floorsheet (Hugging Face), true
+  OHLCV from trades with genuine `trade_time` (NULL before
+  2025-11-27, so no earlier intraday is fabricated). Personal
+  non-commercial research only.
+- Intraday hf: AnkitSanjyal/nepse-market-data 1m bars, 17 sparse
+  sessions, research/educational; cross-check only.
+- Snapshot marks: gated, not included until live verification.
+- ChartNepali: terms-blocked, not used. Merolagani: never scraped.
+
+## Update cadence
+
+Daily rebuild (Mon–Fri after close) replaces the private Drive
+copy; this GitHub repo is refreshed **weekly** (re-committing
+~54 MB of gzipped data daily would bloat git history). Each rebuild
+moves the anchor/`factor_version` when a new session or corporate
+action lands — cache keys must include `factor_version`.
+
+## Reconstruct & verify (this repo)
+
+Data is stored base64-split under `data-b64/` (connector text
+limit). After cloning:
+
+```bash
+python3 scripts/reconstruct_data.py   # rebuilds data/*.csv.gz
+sha256sum -c SHA256SUMS               # byte-identical check
+gzip -dc data/canonical_daily.csv.gz | head
+```
+
+---
 ## The one rule
 
 All indicator math (EMA/RSI/gate/scoring/backtest, every timeframe
