@@ -7,28 +7,28 @@
 Canonical NEPSE market dataset: index + ordinary equities, raw and
 bonus/right-adjusted OHLCV on **one consistent basis** across
 30m/1H/2H/1D/1W/1M, with adjustment factors, quality flags and
-pipeline scripts. Anchor session **2026-12-18**; basis
+pipeline scripts. Anchor session **2026-12-23**; basis
 `canonical_adjusted_bonus_rights_cash_excluded`; factor_version
-`canonical-v1-anchor-2026-12-18`. Companion app: see
+`canonical-v1-anchor-2026-12-23`. Companion app: see
 [`golden-gate/`](golden-gate/README.md) — Golden Gate Strategy
 multi-timeframe EMA/RSI screener built on this dataset.
 
-## Coverage (verified against manifest.json / canonical DB, 2026-12-20)
+## Coverage (verified against manifest.json / canonical DB, 2026-12-24)
 
 | File / timeframe | From | To | Bars/rows | Symbols | Sessions |
 |---|---|---|---:|---:|---:|
-| `canonical_daily.csv` (1D) | 1995-07-20 | 2026-12-18 | 446,705 | 287 | 5,269 distinct dates |
-| `canonical_weekly.csv` (1W) | 1995-07-20 | 2026-12-18 | 103,370 | 287 | 3,128 weeks |
-| `canonical_monthly.csv` (1M) | 1995-07-30 | 2026-12-18 | 25,243 | 287 | 1,374 months (Dec 2026 provisional, `is_complete=0`) |
-| `index_daily.csv` (NEPSE index, 1D) | 1997-07-20 | 2026-12-18 | 6,755 | — | 6,755 |
+| `canonical_daily.csv` (1D) | 1995-07-20 | 2026-12-23 | 447,544 | 287 | 5,272 distinct dates |
+| `canonical_weekly.csv` (1W) | 1995-07-20 | 2026-12-23 | 103,650 | 287 | 3,129 weeks |
+| `canonical_monthly.csv` (1M) | 1995-07-30 | 2026-12-23 | 25,243 | 287 | 1,374 months (Dec 2026 provisional, `is_complete=0`) |
+| `index_daily.csv` (NEPSE index, 1D) | 1997-07-20 | 2026-12-23 | 6,758 | — | 6,758 |
 | `intraday_fs_adj.csv` 30m | 2025-11-27 | 2026-12-18 | 484,798 | 282 | 243 |
 | `intraday_fs_adj.csv` 1H | 2025-11-27 | 2026-12-18 | 254,394 | 282 | 243 |
 | `intraday_fs_adj.csv` 2H | 2025-11-27 | 2026-12-18 | 129,768 | 282 | 243 |
 | `intraday_hf_adj.csv` 30m/1H/2H (cross-check) | 2026-08-19 | 2026-12-18 | 34,229 / 18,256 / 9,377 | 281 | 17 sparse |
-| `symbols.csv` / `symbol_quality.csv` | — | 2026-12-18 | 287 | 287 (280 active, 7 inactive) | — |
-| `factor_steps.csv` (bonus/rights events) | 2011-10-02 | 2026-12-18 | 1,166 | 187 | 778 ex-dates |
-| `factor_segments.csv` | 1995-07-20 | 2026-12-18 | 1,438 | 287 | — |
-| `quality_flags.csv` / `session_quality.csv` | 2012-02-29 / 2026-01-25 | 2026-12-17 | 116 / 6 | 86 / — | — |
+| `symbols.csv` / `symbol_quality.csv` | — | 2026-12-23 | 287 | 287 (280 active, 7 inactive) | — |
+| `factor_steps.csv` (bonus/rights events) | 2011-10-02 | 2026-12-22 | 1,171 | 187 | 780 ex-dates |
+| `factor_segments.csv` | 1995-07-20 | 2026-12-22 | 1,443 | 287 | — |
+| `quality_flags.csv` / `session_quality.csv` | 2012-02-29 / 2026-01-25 | 2026-12-23 | 119 / 9 | 86 / — | — |
 
 Universe: 287 ordinary equities (Commercial Bank 19, Development
 Bank 17, Finance 15, Hotel & Tourism 8, Hydropower 112, Investment
@@ -67,7 +67,7 @@ a verified forward feed.
   non-commercial research only.
 - Intraday hf: AnkitSanjyal/nepse-market-data 1m bars, 17 sparse
   sessions, research/educational; cross-check only.
-- Snapshot marks: gated, not included until live verification.
+- Snapshot marks: verified 2026-12-22 (21 Dec 15:00 mark matched official close 279/279) and admitted into Golden Gate intraday; not included in this export's intraday tables, which remain floorsheet/HF to 2026-12-18.
 - ChartNepali: terms-blocked, not used. Merolagani: never scraped.
 
 ## Update cadence
@@ -119,10 +119,10 @@ source store — that pre-canonical policy is superseded.
 
 - `nepse_canonical.db` — SQLite export DB (canonical tables + symbols
   + raw source fields + meta/export_meta + views)
-- `canonical_daily.csv` (446,705 rows, 287 equities,
-  1995-07-20..2026-12-18), `canonical_weekly.csv`, `canonical_monthly.csv`
+- `canonical_daily.csv` (447,544 rows, 287 equities,
+  1995-07-20..2026-12-23), `canonical_weekly.csv`, `canonical_monthly.csv`
   (Dec 2026 monthly is provisional, `is_complete=0` at this anchor)
-- `index_daily.csv` (6,755 rows, NEPSE index, unadjusted)
+- `index_daily.csv` (6,758 rows, NEPSE index, unadjusted)
 - `intraday_fs_adj.csv` (868,960 bars: 30m 484,798 / 1H 254,394 /
   2H 129,768, floorsheet true OHLCV, 2025-11-27..2026-12-18) and
   `intraday_hf_adj.csv` (61,862 bars, 17 sparse sessions,
@@ -166,7 +166,7 @@ adjustments text, source) are carried in `canonical_daily.csv` and the
 
 - Incomplete floorsheet sessions (trades missing, volume
   reconciliation in `session_quality`): 2026-01-25, 2026-01-26, 2026-07-27, 2026-12-16, 2026-12-17. Missing fs
-  session: 2026-07-24. Per-bar `incomplete_fs_session` flags are set.
+  sessions: 2026-07-24, 2026-12-21, 2026-12-22, 2026-12-23 (daily/index present; snapshot close marks cover 21-23 Dec in Golden Gate, not in this export). Per-bar `incomplete_fs_session` flags are set.
 - HF intraday is normalised (pre-open folded into 11:00, post-close
   into the last bar; flagged per bar) and sparse — never concatenate
   hf+fs without deduplicating (session, bar, symbol).
@@ -174,9 +174,10 @@ adjustments text, source) are carried in `canonical_daily.csv` and the
   close on ~21% of symbols; that is expected, not an adjustment error.
 - Pre-2020 `raw_open` is systematically the previous close (source
   convention), not a true open. Raw values are never altered.
-- Snapshot close marks are **gated and not included** (first live
-  session Mon 2026-12-21 must verify against daily close/volume and be
-  explicitly admitted). ChartNepali intraday is terms-blocked and not
+- Snapshot close marks were verified (21 Dec 15:00 vs official close:
+  279/279 exact on price; final volume slightly incomplete) and admitted
+  into Golden Gate intraday on 2026-12-22 with snapshot-derived provenance;
+  they are not included in this export's intraday tables. ChartNepali intraday is terms-blocked and not
   used. See `manifest.json` sources for licences: floorsheet/HF data
   is personal-research only, do not redistribute.
 
