@@ -1,11 +1,11 @@
 {
   "schema_version": "2",
-  "generated_at": "2026-12-29T18:06:10+05:45",
+  "generated_at": "2026-12-30T17:58:34+05:45",
   "package": "NEPSE canonical portable dataset (index + equities, raw + canonical adjusted OHLC/volume, intraday 30m/1H/2H raw + adjusted)",
   "basis": "canonical_adjusted_bonus_rights_cash_excluded",
-  "anchor_date": "2026-12-28",
-  "factor_version": "canonical-v1-anchor-2026-12-28",
-  "latest_session_date": "2026-12-28",
+  "anchor_date": "2026-12-29",
+  "factor_version": "canonical-v1-anchor-2026-12-29",
+  "latest_session_date": "2026-12-29",
   "adjustment_policy": {
     "basis_label": "canonical_adjusted_bonus_rights_cash_excluded",
     "definition": "adj_price(symbol,date) = raw_price * F(symbol,date); F = 1 / product(step ratios with ex_date > date); F = 1 at anchor, so anchor-date adjusted price = raw price. adj_volume = raw_volume / F (factor-adjusted volume; raw_volume preserved, turnover unchanged).",
@@ -19,7 +19,7 @@
   "scope": "NEPSE index + ordinary equities only (promoter shares, debentures, mutual funds, preference shares, government bonds excluded and gate-checked absent)",
   "symbols": {
     "total": 287,
-    "active_at_anchor": 278,
+    "active_at_anchor": 279,
     "weekly_ema200_suppressed_insufficient_history": 103,
     "monthly_ema100_suppressed_insufficient_history": 181,
     "source_damped_2022plus_rebuilt": 31,
@@ -43,59 +43,59 @@
       "rows": 287,
       "symbols": 287,
       "first_date": "2014-08-03",
-      "last_date": "2026-12-28",
+      "last_date": "2026-12-29",
       "distinct_dates": 9
     },
     "canonical_daily": {
-      "rows": 447822,
+      "rows": 448101,
       "symbols": 287,
       "first_date": "1995-07-20",
-      "last_date": "2026-12-28",
-      "distinct_dates": 5273
+      "last_date": "2026-12-29",
+      "distinct_dates": 5274
     },
     "canonical_weekly": {
-      "rows": 103928,
+      "rows": 103929,
       "symbols": 287,
       "first_date": "1995-07-20",
-      "last_date": "2026-12-28",
+      "last_date": "2026-12-29",
       "distinct_dates": 3130
     },
     "canonical_monthly": {
       "rows": 25243,
       "symbols": 287,
       "first_date": "1995-07-30",
-      "last_date": "2026-12-28",
+      "last_date": "2026-12-29",
       "distinct_dates": 1375
     },
     "index_daily": {
-      "rows": 6759,
+      "rows": 6760,
       "first_date": "1997-07-20",
-      "last_date": "2026-12-28",
-      "distinct_dates": 6759
+      "last_date": "2026-12-29",
+      "distinct_dates": 6760
     },
     "factor_steps": {
-      "rows": 1174,
-      "symbols": 187,
+      "rows": 1178,
+      "symbols": 188,
       "first_date": "2011-10-02",
-      "last_date": "2026-12-28",
-      "distinct_dates": 781
+      "last_date": "2026-12-29",
+      "distinct_dates": 782
     },
     "factor_segments": {
-      "rows": 1446,
+      "rows": 1450,
       "symbols": 287,
       "first_date": "1995-07-20",
-      "last_date": "2026-12-28",
-      "distinct_dates": 964
+      "last_date": "2026-12-29",
+      "distinct_dates": 965
     },
     "symbol_quality": {
       "rows": 287,
       "symbols": 287,
       "first_date": "2014-08-03",
-      "last_date": "2026-12-28",
+      "last_date": "2026-12-29",
       "distinct_dates": 9
     },
     "quality_flags": {
-      "rows": 117,
+      "rows": 116,
       "symbols": 86,
       "first_date": "2012-02-29",
       "last_date": "2026-12-23",
@@ -108,17 +108,17 @@
       "distinct_dates": 6
     },
     "daily_source_fields": {
-      "rows": 447822,
+      "rows": 448101,
       "symbols": 287,
       "first_date": "1995-07-20",
-      "last_date": "2026-12-28",
-      "distinct_dates": 5273
+      "last_date": "2026-12-29",
+      "distinct_dates": 5274
     },
     "index_source_fields": {
-      "rows": 6759,
+      "rows": 6760,
       "first_date": "1997-07-20",
-      "last_date": "2026-12-28",
-      "distinct_dates": 6759
+      "last_date": "2026-12-29",
+      "distinct_dates": 6760
     },
     "bars_30m_fs_adj": {
       "rows": 494906,
@@ -173,16 +173,16 @@
   },
   "csv_rows": {
     "symbols.csv": 287,
-    "canonical_daily.csv": 447822,
-    "canonical_weekly.csv": 103928,
+    "canonical_daily.csv": 448101,
+    "canonical_weekly.csv": 103929,
     "canonical_monthly.csv": 25243,
-    "index_daily.csv": 6759,
+    "index_daily.csv": 6760,
     "intraday_fs_adj.csv": 887203,
     "intraday_hf_adj.csv": 61862,
-    "factor_steps.csv": 1174,
-    "factor_segments.csv": 1446,
+    "factor_steps.csv": 1178,
+    "factor_segments.csv": 1450,
     "symbol_quality.csv": 287,
-    "quality_flags.csv": 117,
+    "quality_flags.csv": 116,
     "session_quality.csv": 6
   },
   "anchors": {
@@ -253,12 +253,12 @@
       }
     },
     "gvl_daily_ema_at_anchor": {
-      "bars": 1082,
-      "price": 422.7,
-      "ema20": 442.51,
-      "ema50": 442.56,
-      "ema100": 433.4,
-      "ema200": 425.35,
+      "bars": 1083,
+      "price": 422.0,
+      "ema20": 440.56,
+      "ema50": 441.76,
+      "ema100": 433.18,
+      "ema200": 425.32,
       "note": "SMA-seeded EMA on canonical adj_close; at the 2026-12-18 anchor EMA100=433.75, price=435"
     }
   },
@@ -282,7 +282,7 @@
       {
         "flag": "stale_or_inactive_suppressed",
         "severity": "suppressed",
-        "count": 9
+        "count": 8
       },
       {
         "flag": "incomplete_fs_session",
@@ -358,19 +358,13 @@
         "symbol": "MLBBL",
         "suppression_reason": "canonical adj suppressed before 2016-07-26 (invalid rights subscription price in source)",
         "canonical_valid_from": "2016-07-26",
-        "last_date": "2026-12-28"
+        "last_date": "2026-12-29"
       },
       {
         "symbol": "NFD",
         "suppression_reason": "stale/inactive: last bar 2014-08-03",
         "canonical_valid_from": "2014-02-06",
         "last_date": "2014-08-03"
-      },
-      {
-        "symbol": "NIL",
-        "suppression_reason": "stale/inactive: last bar 2026-12-23",
-        "canonical_valid_from": "2011-03-25",
-        "last_date": "2026-12-23"
       },
       {
         "symbol": "NLO",
@@ -452,9 +446,9 @@
       "2026-07-24"
     ],
     "canonical_daily_null_adj_rows": 329,
-    "blank_adj_extended_rows": 8097,
+    "blank_adj_extended_rows": 8376,
     "raw_store_counts": {
-      "blank_source_adj_close": 8097,
+      "blank_source_adj_close": 8376,
       "close_above_high": 121,
       "open_below_low": 16984,
       "open_above_high": 19178,
@@ -495,7 +489,7 @@
           "open_equals_prev_close": 12
         },
         "2025-2029": {
-          "rows": 116803,
+          "rows": 117082,
           "open_outside": 122,
           "open_equals_prev_close": 122
         }
@@ -509,7 +503,7 @@
       "source": "zeutonx/NEPSE-Data (GitHub; upstream ShareSansar)",
       "repo": "https://github.com/zeutonx/NEPSE-Data.git",
       "fetch_method": "git pull",
-      "source_commit_or_date": "89f59f46ecdf73d092fa85261ed93526b4b62738",
+      "source_commit_or_date": "fe93925b124c391555f92ca25b1a1d174135d06f",
       "file_selection": "Equities ONLY from data/prices/by_company/<EquitySector>/<SYMBOL>.csv; index ONLY from data/market/indices/NEPSE_Index.csv. Aggregate daily files and all sub-index files ignored (merging them blended sub-indexes/promoter symbols into the first build).",
       "excluded_classes": "corporate debentures, government bonds, mutual funds, preference shares, promoter shares (371 symbols at first verified build)",
       "gap_fill": {
@@ -547,16 +541,16 @@
   },
   "verification_gates": {
     "canonical_gates": [
-      "PASS  factor_step_function: 1156 factor changes, all on ex-dates; non-event drift rows=0; bad=[]",
-      "PASS  ex_date_returns_within_circuit: 1159 combined ex-dates; 34 beyond 10.5% (all flagged, mostly pre-2020); >=2020 exceptions=[('NLO', '2026-09-24', 12.47)] (NLO stale-prior gap, flagged); blank-window violations=[]; unflagged=[]",
-      "PASS  intraday_daily_reconciliation_unchanged: fs 2026-12-29: None/0 raw = None adj exact; hf 2026-12-29: None/0 raw = None adj; fs all sessions last-bar: 53909/65616 raw = 53909 adj",
-      "PASS  zero_mixed_basis: all canonical tables basis=canonical_adjusted_bonus_rights_cash_excluded anchor=2026-12-28 version=canonical-v1-anchor-2026-12-28; violations=[]",
-      "PASS  blank_adj_age_zero: max date 2026-12-28; adj NULLs in blank window=0; unsafe symbols resolved 28 (original 20 required); F=1 at anchor for 278/278 active symbols",
+      "PASS  factor_step_function: 1160 factor changes, all on ex-dates; non-event drift rows=0; bad=[]",
+      "PASS  ex_date_returns_within_circuit: 1163 combined ex-dates; 34 beyond 10.5% (all flagged, mostly pre-2020); >=2020 exceptions=[('NLO', '2026-09-24', 12.47)] (NLO stale-prior gap, flagged); blank-window violations=[]; unflagged=[]",
+      "PASS  intraday_daily_reconciliation_unchanged: fs 2026-12-29: 217/274 raw = 217 adj exact; hf 2026-12-29: None/0 raw = None adj; fs all sessions last-bar: 54126/65890 raw = 54126 adj",
+      "PASS  zero_mixed_basis: all canonical tables basis=canonical_adjusted_bonus_rights_cash_excluded anchor=2026-12-29 version=canonical-v1-anchor-2026-12-29; violations=[]",
+      "PASS  blank_adj_age_zero: max date 2026-12-29; adj NULLs in blank window=0; unsafe symbols resolved 32 (original 20 required); F=1 at anchor for 279/279 active symbols",
       "PASS  anchors_exact: index 2026-12-17=2571.24 2026-12-18=2571.38; GVL/GHL/NFS/RBCL/NABIL closes+volumes 12-17/12-18 exact; bad=[]",
-      "PASS  duplicates_zero_counts_raw_preserved: duplicate groups={}; canonical_daily=447822; fs counts {'30m': 494906, '1h': 259773, '2h': 132524} = source; raw close/volume mismatches vs nepse.db=0",
-      "PASS  ema_rsi_sample_recomputation: GVL EMA [442.51, 442.56, 433.4, 425.35] RSI 31.7 price 422.7 (1082 bars); NABIL EMA [553.74, 547.91, 537.91, 523.79] RSI 74.9 price 570.0 (3590 bars); RBCL EMA [14279.07, 14176.8, 14218.15, 14434.38] RSI 47.1 price 14110.0 (2350 bars)",
-      "PASS  damped_rebuild_returns_undamped: 446039 non-ex-date returns: max |adj_ret-raw_ret|=8.88e-16; 31 symbols damped in source 2022+ now on step factors",
-      "PASS  quality_flags_present: incomplete fs=['2026-01-25', '2026-01-26', '2026-07-27', '2026-12-16', '2026-12-17']; missing fs=['2026-07-24']; suppressed=['BNL', 'CMB', 'KRBL', 'MLBBL', 'NFD', 'NIL', 'NLO', 'RJBCL', 'SRS', 'WNLB']; cash-dividend-not-derivable policy flag=1",
+      "PASS  duplicates_zero_counts_raw_preserved: duplicate groups={}; canonical_daily=448101; fs counts {'30m': 494906, '1h': 259773, '2h': 132524} = source; raw close/volume mismatches vs nepse.db=0",
+      "PASS  ema_rsi_sample_recomputation: GVL EMA [440.56, 441.76, 433.18, 425.32] RSI 31.3 price 422.0 (1083 bars); NABIL EMA [553.95, 548.22, 538.27, 524.11] RSI 53.5 price 556.0 (3591 bars); RBCL EMA [14338.21, 14205.16, 14231.65, 14439.01] RSI 60.3 price 14900.0 (2351 bars)",
+      "PASS  damped_rebuild_returns_undamped: 446314 non-ex-date returns: max |adj_ret-raw_ret|=8.88e-16; 31 symbols damped in source 2022+ now on step factors",
+      "PASS  quality_flags_present: incomplete fs=['2026-01-25', '2026-01-26', '2026-07-27', '2026-12-16', '2026-12-17']; missing fs=['2026-07-24']; suppressed=['BNL', 'CMB', 'KRBL', 'MLBBL', 'NFD', 'NLO', 'RJBCL', 'SRS', 'WNLB']; cash-dividend-not-derivable policy flag=1",
       "PASS  adj_volume_and_segments_consistent: adj_volume*factor!=raw_volume rows=0; segment mismatches=0"
     ],
     "package_gates": [
@@ -614,52 +608,52 @@
   },
   "files": {
     "nepse_canonical.db": {
-      "bytes": 456540160,
-      "sha256": "c99dd7a5f0ffb2abe9dd2088771a3499de4a4091178bfb2ac3f0b54a11c02e2d"
+      "bytes": 457142272,
+      "sha256": "9df88c3911d54969e378922ef304df79c4fe0295ed25f2058ce4393d7d1bb470"
     },
     "symbols.csv": {
-      "bytes": 33068,
-      "sha256": "57f5383c7a8d250db216e531e2662bf642a564ba1632177ec514426dc70b2649"
+      "bytes": 33033,
+      "sha256": "a6a1874e31526c1a1634594c15f5571b12ea77a2a689fe7d53e6502529173ea3"
     },
     "canonical_daily.csv": {
-      "bytes": 162955048,
-      "sha256": "f1bd3fc32bf4c63bc01ea925e286176f6daf56796820779c8e040d8fc5dcde21"
+      "bytes": 163242044,
+      "sha256": "e5f5a5050b1db130efea862bf84d206fc73c3aa37a26fc852a0e2c043e2e7ae4"
     },
     "canonical_weekly.csv": {
-      "bytes": 23535316,
-      "sha256": "a997846e16a5e0a04b70bc34dd415e0923cf26ff62fa2af60ec49bb98a1fa29b"
+      "bytes": 23582409,
+      "sha256": "5c6f1dcb8bd23444b0cc0abdf408f76e4f0408f86b95f55c41c677e088f88c2f"
     },
     "canonical_monthly.csv": {
-      "bytes": 5462319,
-      "sha256": "83111954a2d907921a12a869a849cfa3e6b67360c390f8b993df0c96ca97f98c"
+      "bytes": 5473289,
+      "sha256": "30bf5b74536749cf7588c9c3225ecec3a89f7e7d784449baa9ba7d518c018432"
     },
     "index_daily.csv": {
-      "bytes": 896963,
-      "sha256": "a8f6747c6e5e7c67d23476a7cc056b6a3fa00737ba0380de1b2524f0b3abde72"
+      "bytes": 897107,
+      "sha256": "c980bb898ee0ff33cb2127ef36fe879893cc5a21fc374d625ed0b66d1519cf88"
     },
     "intraday_fs_adj.csv": {
-      "bytes": 207361022,
-      "sha256": "46e54ceb6ca8c1844b2c41f33d7fb04bd21fb1ea52be53925a0c0fbc9cfaf9a6"
+      "bytes": 208312834,
+      "sha256": "b49e317d03a17cb565e655107c0209649621357065bb215766ea65ecfe633816"
     },
     "intraday_hf_adj.csv": {
-      "bytes": 16260166,
-      "sha256": "b8a78f81a9d6d7b4cac51795af45f5dd5793734011de07adcc9c88293616f1a9"
+      "bytes": 16329223,
+      "sha256": "a289ded5b2073d2dc48ee0933229cac8ad5ad8aa22f201652ce1aa5170caf874"
     },
     "factor_steps.csv": {
-      "bytes": 241467,
-      "sha256": "abc4a3019134ea2a04a3b5412f831993281dcc9242f7180cf5c54f64c56e100a"
+      "bytes": 242443,
+      "sha256": "3194e594f3db0780d099cb4c61a39e56db9d2061e98246470b162b51ed644e82"
     },
     "factor_segments.csv": {
-      "bytes": 188365,
-      "sha256": "3d52cfe2360411ccd3276d819ef407e00f334d4b174ee40a5b94fffd9e1ee94b"
+      "bytes": 188904,
+      "sha256": "c8a6cd5a7b730bce37c2284757038bec70e76fdbbb15e98108b7df09f803ae82"
     },
     "symbol_quality.csv": {
-      "bytes": 28977,
-      "sha256": "210a1b0abf71bdbda446b23a6b853e599649a08ef154e0c290908fd90b9457b6"
+      "bytes": 28942,
+      "sha256": "83a4fa5509800c0f140f25260f759426b59cc53e001e48ea7a5e3ad8d713265b"
     },
     "quality_flags.csv": {
-      "bytes": 26220,
-      "sha256": "3a1b931988a4a1244a5a25dd907ac0d17738e80c3f53a4c5c0025396c5490ab3"
+      "bytes": 26062,
+      "sha256": "df72aaacbe6aa049e80c3a813159d583e2817062a0a545ddbd457130add2dae4"
     },
     "session_quality.csv": {
       "bytes": 1089,
@@ -667,7 +661,7 @@
     },
     "README.md": {
       "bytes": 6050,
-      "sha256": "338836e8d15c1bcf050cd3587f70bea5bf1b19398149cb6acb8523a61970de5a"
+      "sha256": "7e47254d32f09ff777c00c80519326e19d70a540fb991bd259942d8464795c91"
     }
   },
   "zip": {
